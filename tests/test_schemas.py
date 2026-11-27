@@ -1,3 +1,5 @@
+"""Verify event validation rules and whitespace trimming in EventCreate."""
+
 from app.schemas import EventCreate
 import pytest
 from pydantic import ValidationError

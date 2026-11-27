@@ -1,3 +1,5 @@
+"""Verify that the health endpoint returns HTTP 200 and the expected status."""
+
 from fastapi.testclient import TestClient
 from app.main import app
 
