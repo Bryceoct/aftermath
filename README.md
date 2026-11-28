@@ -6,7 +6,7 @@ The project is being developed incrementally as a backend engineering portfolio 
 
 ## Current Status
 
-Version 0.1 is in development. The application currently provides a FastAPI health endpoint and an automated test that verifies its HTTP status code and JSON response.
+Version 0.1 is complete, and v0.2 adds event submission and input validation. The application provides a health endpoint and a `POST /events` endpoint, with 11 automated tests covering health checks, event schema validation, and event submission responses.
 
 ## Technologies
 
@@ -63,6 +63,36 @@ http://127.0.0.1:8000/docs
 
 Press `Ctrl+C` in the terminal to stop the server.
 
+## Event Submission
+
+Send a JSON request to `POST /events` to submit a software event.
+
+All four fields are required:
+
+- `timestamp` — The event’s date and time, including a timezone.
+- `service` — The software component that reported the event.
+- `severity` — One of `INFO`, `WARNING`, or `ERROR`.
+- `message` — A description of what happened.
+
+### Example Request Body
+
+```json
+{
+  "timestamp": "2026-11-27T18:15:00Z",
+  "service": "payment-service",
+  "severity": "ERROR",
+  "message": "Payment provider request timed out."
+}
+```
+
+### Responses
+
+A valid request returns HTTP `200 OK` with the validated event as JSON. Surrounding whitespace is removed from `service` and `message`.
+
+Invalid requests return HTTP `422` with validation details identifying the affected fields. Examples include missing required fields, blank messages, unsupported severity values, and timestamps without timezone information.
+
+Events are currently validated and returned to the caller. Persistent storage is planned for v0.3.
+
 ## Running Tests
 
 With the virtual environment active, run:
@@ -71,7 +101,7 @@ With the virtual environment active, run:
 python -m pytest
 ```
 
-The health endpoint test checks that `GET /health` returns HTTP `200` and the expected JSON body.
+The test suite covers the health endpoint, event schema validation, and event submission. Tests verify successful responses, whitespace trimming, and rejection of invalid severity values, missing required fields, blank text, and timestamps without timezone information.
 
 ## Development Roadmap
 
@@ -89,6 +119,6 @@ The roadmap may evolve as development progresses.
 
 ## Current Limitations
 
-- Event ingestion, storage, and incident analysis are planned features.
-- The application currently exposes a health endpoint.
+- Submitted events are validated and returned to the caller. Persistent storage is planned for v0.3.
+- Event retrieval, correlation, and incident analysis are planned features.
 - Deployment and production security configuration are pending.
