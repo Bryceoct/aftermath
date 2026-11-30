@@ -44,3 +44,7 @@ def insert_event(event: EventCreate, database_path=DATABASE_PATH):
 
     finally:
         connection.close()
+
+
+def get_database_path():
+    return DATABASE_PATH

@@ -9,3 +9,8 @@ class EventCreate(BaseModel):
     message: str = Field(min_length=1)
     severity: Literal["INFO", "WARNING", "ERROR"]
     timestamp: AwareDatetime
+
+
+class EventRead(EventCreate):
+
+    id: int
